@@ -30,4 +30,34 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 
 - Üçüncü kullanıcı istemini `prompt.md` dosyasına kaydettim.
 - README ve bu ilerleme kaydını Türkçeye çevirdim; istem arşivindeki bölüm başlıklarını da Türkçeleştirdim.
-- Doğrulama: beklemede.
+- Doğrulama: Adım 5 kapsamında Docker imajı içinde doğrulandı.
+
+## Adım 4 — Flask ve Python için `.gitignore`
+
+- Kök dizindeki `.gitignore` dosyasının Python önbelleklerini, sanal ortamları, Flask `instance/` verilerini, yerel ortam dosyalarını ve test/build çıktılarını yok saydığı kontrol edildi.
+- Doğrulama: `git check-ignore -v __pycache__/ .venv/ instance/f1_2026.sqlite .env .pytest_cache/ dist/` komutu tüm kuralları doğruladı.
+
+## Adım 5 — 2026 sezonu doğrulaması ve Docker desteği
+
+- Beşinci kullanıcı istemini `prompt.md` dosyasına kaydettim.
+- Kullanıcının son talimatı doğrultusunda API ve veritabanı **yalnızca 2026 sezonu** olacak şekilde korundu; geçmişteki 2025 notları uygulanmadı.
+- Backend'in tüm bağımlılıklarıyla container içinde otomatik başlaması için kök dizine `Dockerfile` (`python:3.12-slim`, `requirements.txt`, `0.0.0.0:5000`) ve `.dockerignore` eklendi.
+- `README.md` dosyasına Türkçe olarak **Docker ile çalıştırma** bölümü eklendi.
+- Doğrulama:
+  - `docker build -t sqlite-f1-backend .` başarılı oldu.
+  - `docker run --rm sqlite-f1-backend python -m unittest discover -s tests -v` komutu 10 testi geçti (`OK`).
+  - Container başlatılıp `GET /api/v1` (`{"status":"ok"}`) ve `GET /api/v1/seasons/2026/grand-prix` (`{"data":[]}`) uç noktaları doğrulandı; test container'ı temiz şekilde durduruldu.
+
+## Adım 6 — `app/repositories/f1.db` veritabanına bağlama
+
+- Altıncı kullanıcı istemini `prompt.md` dosyasına kaydettim.
+- `app/repositories/f1.db` dosyasının şeması ve 2026 sezonu verileri incelendi (23 Grand Prix, 115 seans, 506 yarış sonucu, 501 sıralama, 1227 antrenman, 128 sprint sıralama, 132 sprint sonucu, 37 pilot).
+- `app/__init__.py` içinde varsayılan `DATABASE_PATH` yolu `app/repositories/f1.db` olarak güncellendi.
+- `app/db.py` dosyası veritabanını salt okunur (`mode=ro`) açacak ve `f1.db` üzerinde şema değiştirmeyecek şekilde güncellendi.
+- `app/repositories/grand_prix.py`, `app/repositories/sessions.py` ve `app/repositories/drivers.py` modülleri mevcut REST API sözleşmesini koruyarak doğrudan `f1.db` tablolarından (`races`, `circuits`, `sessions`, `drivers`, `constructors`, `race_entries`, `qualifying`, `practice`, `sprint_qualifying`, `sprint_results`) 2026 verilerini okuyacak şekilde yeniden yazıldı.
+- `Dockerfile` içinden eski `DATABASE_PATH=/app/instance/f1_2026.sqlite` ortam değişkeni kaldırıldı; `COPY app ./app` ile `f1.db` imaja dahil ediliyor.
+- `tests/test_api.py` testleri doğrudan `f1.db` üzerindeki gerçek 2026 verilerini doğrulayacak şekilde güncellendi.
+- `README.md` veritabanı açıklaması güncellendi.
+- Doğrulama:
+  - `docker build -t sqlite-f1-backend .` başarılı oldu.
+  - `docker run --rm sqlite-f1-backend python -m unittest discover -s tests -v` komutu 10 testi geçti (`OK`, 0.118s).

@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from urllib.parse import urlparse
 
 from flask import Flask, jsonify, request
@@ -11,10 +12,11 @@ from app.db import init_db
 
 def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
+    default_db_path = Path(__file__).resolve().parent / "repositories" / "f1.db"
     app.config.from_mapping(
         DATABASE_PATH=os.environ.get(
             "DATABASE_PATH",
-            f"{app.instance_path}/f1_2026.sqlite",
+            str(default_db_path),
         ),
         CORS_ORIGINS=os.environ.get("CORS_ORIGINS", ""),
     )
@@ -22,7 +24,6 @@ def create_app(test_config=None):
     if test_config is not None:
         app.config.update(test_config)
 
-    os.makedirs(app.instance_path, exist_ok=True)
     init_db(app)
 
     app.register_blueprint(grand_prix_blueprint, url_prefix="/api/v1")

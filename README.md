@@ -11,7 +11,7 @@ pip install -r requirements.txt
 flask --app run run --debug
 ```
 
-Uygulama başlatıldığında veritabanı `instance/f1_2026.sqlite` konumunda oluşturulur. Konumu değiştirmek için `DATABASE_PATH` ortam değişkenini kullanın.
+Uygulama başlatıldığında verileri varsayılan olarak `app/repositories/f1.db` SQLite veritabanından salt okunur (`mode=ro`) modda okur. Konumu değiştirmek için `DATABASE_PATH` ortam değişkenini kullanın.
 
 API'nin temel adresi `GET http://127.0.0.1:5000/api/v1` ile kontrol edilebilir; çalışan API `{"status":"ok"}` döndürür. Yerel geliştirmede `localhost` ve `127.0.0.1` üzerinden çalışan frontend origin'lerine CORS izni verilir. Dağıtım ortamındaki frontend adreslerini virgülle ayırarak `CORS_ORIGINS` ortam değişkeninde belirtin (ör. `https://f1.example.com`).
 
@@ -34,6 +34,21 @@ Komut `instance/f1_2026.sqlite` içeriğini 2026 sezon verileriyle yeniler. İnt
 | `GET` | `/api/v1/sessions/{session_id}/results` | Bir seansın sonuçlarını sıralama konumuna göre listeler |
 | `GET` | `/api/v1/drivers` | 2026 sezonunda sonucu bulunan pilotları listeler |
 | `GET` | `/api/v1/drivers/{driver_id}` | Pilotun 2026 profilini ve tüm seanslardaki sonuçlarını getirir |
+
+## Docker ile çalıştırma
+
+```bash
+docker build -t sqlite-f1-backend .
+docker run --rm -p 5000:5000 sqlite-f1-backend
+```
+
+Container başlatıldığında Flask backend'i `http://localhost:5000` adresinde otomatik olarak çalışmaya başlar ve SQLite veritabanını `/app/instance/f1_2026.sqlite` konumunda oluşturur.
+
+Veritabanını container çalışırken kalıcı tutmak için bir volume bağlayabilirsiniz:
+
+```bash
+docker run --rm -p 5000:5000 -v "$(pwd)/instance:/app/instance" sqlite-f1-backend
+```
 
 ## Testler
 

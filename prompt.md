@@ -20,3 +20,12 @@
 
 > Flask ve Python için gerekli gitignore dosyasını hazırla
 > Kök dizine Python önbelleklerini, sanal ortamları, Flask instance verilerini, yerel ortam dosyalarını ve test/build çıktılarını yok sayan `.gitignore` dosyası eklendi. Kurallar `git check-ignore` ile doğrulandı.
+
+## 5. Dockerfile ve 2026 sezonu doğrulaması
+
+> daha önce yazdığım promptları prompt.md dosyasında belirttim, her promptta yapılmasını istediğim taleplerimi aynen uygula. Ardından backendi çalıştırmak için gerekli olan bağımlılıkları içeren bir docker file hazırla. Containerı çalıştırdığımda backend çalışmaya başlayacak. api 2026 sezonu istatistikleri için olacak 2025 değil geçmişte 2025 yazanları dikkate alma 2026 olacak
+
+## 6. `f1.db` veritabanına bağlama
+
+> repository klasörü içine f1.db isimli bir veritabanı dosyası attım, o veritabanı dosyasından gerekli bilgileri alarak apiyi 2026 sezonu istatistiklerini gösterecek şekilde güncelle
+
