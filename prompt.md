@@ -42,3 +42,7 @@
 > f1.db veritabanını https://github.com/Alex-Farley/formula-1-data
 > reposundan kullandım. bu repoya credit ver readmeye ekle
 
+## 10. README bölüm sıralaması
+
+> readmede yerel ortamda çalıştırmanın altına docker ile çalıştırma başlığnı ekle ondan sonra api endpointlerini göstersin yerlerini değiştir
+

@@ -98,3 +98,8 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 
 - Dokuzuncu kullanıcı istemini `prompt.md` dosyasına kaydettim.
 - `README.md` dosyasına Türkçe **Veri kaynağı** bölümü eklenerek `app/repositories/f1.db` veritabanı için [Alex-Farley/formula-1-data](https://github.com/Alex-Farley/formula-1-data) deposuna atıf (credit) verildi.
+
+## Adım 10 — README bölüm sıralaması
+
+- Onuncu kullanıcı istemini `prompt.md` dosyasına kaydettim.
+- `README.md` içindeki **Docker ile çalıştırma** bölümü **Yerel ortamda çalıştırma** bölümünün hemen altına, **API v1** bölümünün önüne taşındı.

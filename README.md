@@ -15,6 +15,21 @@ Uygulama başlatıldığında verileri varsayılan olarak `app/repositories/f1.d
 
 API'nin temel adresi `GET http://127.0.0.1:5000/api/v1` ile kontrol edilebilir; çalışan API `{"status":"ok"}` döndürür. Yerel geliştirmede `localhost` ve `127.0.0.1` üzerinden çalışan frontend origin'lerine CORS izni verilir. Dağıtım ortamındaki frontend adreslerini virgülle ayırarak `CORS_ORIGINS` ortam değişkeninde belirtin (ör. `https://f1.example.com`).
 
+## Docker ile çalıştırma
+
+```bash
+docker build -t sqlite-f1-backend .
+docker run --rm -p 5000:5000 sqlite-f1-backend
+```
+
+Container başlatıldığında Flask backend'i `http://localhost:5000` adresinde otomatik olarak çalışmaya başlar ve SQLite veritabanını `/app/instance/f1_2026.sqlite` konumunda oluşturur.
+
+Veritabanını container çalışırken kalıcı tutmak için bir volume bağlayabilirsiniz:
+
+```bash
+docker run --rm -p 5000:5000 -v "$(pwd)/instance:/app/instance" sqlite-f1-backend
+```
+
 ## API v1
 
 Tüm koleksiyon yanıtları `data` dizisi kullanır. Bulunamayan kaynaklar HTTP 404 durum koduyla JSON `error` nesnesi döndürür. Pilot profilleri, pilotun 2026 sezonundaki yarış, sıralama, sprint ve antrenman seanslarındaki sıralamalarını ve her seansta bağlı olduğu takımı içerir.
@@ -39,21 +54,6 @@ Komut `instance/f1_2026.sqlite` içeriğini 2026 sezon verileriyle yeniler. İnt
 | `GET` | `/api/v1/teams` | 2026 takımlarını yöneticileri, pilotları ve şampiyonluk özetleriyle listeler |
 | `GET` | `/api/v1/teams/{team_id}` | Seçilen 2026 takımının detaylarını, yöneticilerini, pilotlarını ve geçmiş takımlar şampiyonluğu sıralamalarını getirir |
 | `GET` | `/api/v1/teams/{team_id}/championships` | Seçilen 2026 takımının geçmiş takımlar şampiyonluğu özetini ve sezon bazlı geçmişini getirir |
-
-## Docker ile çalıştırma
-
-```bash
-docker build -t sqlite-f1-backend .
-docker run --rm -p 5000:5000 sqlite-f1-backend
-```
-
-Container başlatıldığında Flask backend'i `http://localhost:5000` adresinde otomatik olarak çalışmaya başlar ve SQLite veritabanını `/app/instance/f1_2026.sqlite` konumunda oluşturur.
-
-Veritabanını container çalışırken kalıcı tutmak için bir volume bağlayabilirsiniz:
-
-```bash
-docker run --rm -p 5000:5000 -v "$(pwd)/instance:/app/instance" sqlite-f1-backend
-```
 
 ## Testler
 
