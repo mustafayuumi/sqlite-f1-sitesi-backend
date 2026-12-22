@@ -36,6 +36,9 @@ Komut `instance/f1_2026.sqlite` içeriğini 2026 sezon verileriyle yeniler. İnt
 | `GET` | `/api/v1/drivers/career-stats` | 2026 pilotlarının kariyer pole, podyum ve şampiyonluk sayılarını listeler |
 | `GET` | `/api/v1/drivers/{driver_id}/career-stats` | Seçilen 2026 pilotunun kariyer pole, podyum ve şampiyonluk sayılarını getirir |
 | `GET` | `/api/v1/drivers/{driver_id}` | Pilotun 2026 profilini ve tüm seanslardaki sonuçlarını getirir |
+| `GET` | `/api/v1/teams` | 2026 takımlarını yöneticileri, pilotları ve şampiyonluk özetleriyle listeler |
+| `GET` | `/api/v1/teams/{team_id}` | Seçilen 2026 takımının detaylarını, yöneticilerini, pilotlarını ve geçmiş takımlar şampiyonluğu sıralamalarını getirir |
+| `GET` | `/api/v1/teams/{team_id}/championships` | Seçilen 2026 takımının geçmiş takımlar şampiyonluğu özetini ve sezon bazlı geçmişini getirir |
 
 ## Docker ile çalıştırma
 

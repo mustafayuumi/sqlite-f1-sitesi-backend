@@ -33,3 +33,7 @@
 
 > 2026 sezonu pilotlarının kariyerlerindeki pole sayılarını, şampiyonluk sayılarını, podyum sayılarını döndüren endpointler de hazırla
 
+## 8. 2026 takımlar sayfası endpoint'leri
+
+> bir de 2026 sezonuna katılan takımlar için bir endpoint hazırla katılan takımların listesini döndürsün frontendde takımlar sayfası hazırlayacağım takımların yöneticileri ve pilotları görünecek ve takımın geçmiş takımlar şampiyonluğu istatistikleri görünecek ihtiyaç duyacağım endpointleri hazırla
+

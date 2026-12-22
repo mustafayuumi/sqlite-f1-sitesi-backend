@@ -7,6 +7,7 @@ from flask import Flask, jsonify, request
 from app.api.grand_prix import grand_prix_blueprint
 from app.api.drivers import drivers_blueprint
 from app.api.sessions import sessions_blueprint
+from app.api.teams import teams_blueprint
 from app.db import init_db
 
 
@@ -29,6 +30,7 @@ def create_app(test_config=None):
     app.register_blueprint(grand_prix_blueprint, url_prefix="/api/v1")
     app.register_blueprint(drivers_blueprint, url_prefix="/api/v1")
     app.register_blueprint(sessions_blueprint, url_prefix="/api/v1")
+    app.register_blueprint(teams_blueprint, url_prefix="/api/v1")
 
     @app.get("/api/v1")
     def api_status():

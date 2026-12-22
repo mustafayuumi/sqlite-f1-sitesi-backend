@@ -137,6 +137,40 @@ class F1ApiTestCase(unittest.TestCase):
         self.assertEqual(missing.status_code, 404)
         self.assertEqual(missing.json["error"]["code"], "not_found")
 
+    def test_teams_list_returns_2026_teams_with_drivers_and_managers(self):
+        response = self.client.get("/api/v1/teams")
+
+        self.assertEqual(response.status_code, 200)
+        teams = response.json["data"]
+        self.assertEqual(len(teams), 11)
+        mercedes = next(team for team in teams if team["id"] == "mercedes")
+        self.assertEqual(mercedes["constructors_titles"], 9)
+        self.assertIn(2026, mercedes["title_years"])
+        self.assertTrue(any(d["id"] == "russell" for d in mercedes["drivers"]))
+        self.assertTrue(
+            any(m["full_name"] == "Toto Wolff" for m in mercedes["managers"])
+        )
+
+    def test_team_detail_and_championships_return_history_and_404_for_unknown(self):
+        detail = self.client.get("/api/v1/teams/ferrari")
+        self.assertEqual(detail.status_code, 200)
+        self.assertEqual(detail.json["data"]["constructors_titles"], 16)
+        self.assertGreater(len(detail.json["data"]["championship_history"]), 0)
+
+        championships = self.client.get("/api/v1/teams/ferrari/championships")
+        self.assertEqual(championships.status_code, 200)
+        self.assertEqual(championships.json["data"]["team_id"], "ferrari")
+        self.assertEqual(championships.json["data"]["constructors_titles"], 16)
+        self.assertGreater(len(championships.json["data"]["history"]), 0)
+
+        missing = self.client.get("/api/v1/teams/unknown-team")
+        self.assertEqual(missing.status_code, 404)
+        self.assertEqual(missing.json["error"]["code"], "not_found")
+
+        missing_champ = self.client.get("/api/v1/teams/unknown-team/championships")
+        self.assertEqual(missing_champ.status_code, 404)
+        self.assertEqual(missing_champ.json["error"]["code"], "not_found")
+
     def test_unknown_session_returns_not_found_error(self):
         response = self.client.get("/api/v1/sessions/unknown/results")
 

@@ -76,3 +76,20 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - Doğrulama:
   - `docker build -t sqlite-f1-backend .` başarılı oldu.
   - `docker run --rm sqlite-f1-backend python -m unittest discover -s tests -v` komutu 12 testi geçti (`OK`, 0.171s).
+
+## Adım 8 — 2026 takımlar sayfası endpoint'leri
+
+- Sekizinci kullanıcı istemini `prompt.md` dosyasına kaydettim.
+- `app/repositories/f1.db` içinde 2026 sezonunda yarışan 11 takım (`constructors`), aktif ekip yöneticileri (`personnel` tablosunda `active_to IS NULL` kayıtları) ve geçmiş takımlar şampiyonluğu verileri (`standings` tablosunda `table_type = 'constructors' AND basis = 'final'`) incelendi.
+- Not: `f1.db`'deki `personnel` tablosunda `Cadillac` ve `Racing Bulls` için aktif (`active_to IS NULL`) yönetici kaydı bulunmadığından bu takımlarda `managers` dizisi boş (`[]`) döndürülür; uydurma veri eklenmedi.
+- Yeni modüller eklendi ve `app/__init__.py` içine kaydedildi:
+  - [app/repositories/teams.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/app/repositories/teams.py)
+  - [app/api/teams.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/app/api/teams.py)
+- Eklenen endpoint'ler:
+  - `GET /api/v1/teams`
+  - `GET /api/v1/teams/<team_id>`
+  - `GET /api/v1/teams/<team_id>/championships`
+- [tests/test_api.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/tests/test_api.py) ve `README.md` güncellendi.
+- Doğrulama:
+  - `docker build -t sqlite-f1-backend .` başarılı oldu.
+  - `docker run --rm sqlite-f1-backend python -m unittest discover -s tests -v` komutu 14 testi geçti (`OK`, 0.186s).
