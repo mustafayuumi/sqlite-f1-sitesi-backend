@@ -37,3 +37,8 @@
 
 > bir de 2026 sezonuna katılan takımlar için bir endpoint hazırla katılan takımların listesini döndürsün frontendde takımlar sayfası hazırlayacağım takımların yöneticileri ve pilotları görünecek ve takımın geçmiş takımlar şampiyonluğu istatistikleri görünecek ihtiyaç duyacağım endpointleri hazırla
 
+## 9. `f1.db` veri kaynağı atfı
+
+> f1.db veritabanını https://github.com/Alex-Farley/formula-1-data
+> reposundan kullandım. bu repoya credit ver readmeye ekle
+

@@ -93,3 +93,8 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - Doğrulama:
   - `docker build -t sqlite-f1-backend .` başarılı oldu.
   - `docker run --rm sqlite-f1-backend python -m unittest discover -s tests -v` komutu 14 testi geçti (`OK`, 0.186s).
+
+## Adım 9 — `f1.db` veri kaynağı atfı (README)
+
+- Dokuzuncu kullanıcı istemini `prompt.md` dosyasına kaydettim.
+- `README.md` dosyasına Türkçe **Veri kaynağı** bölümü eklenerek `app/repositories/f1.db` veritabanı için [Alex-Farley/formula-1-data](https://github.com/Alex-Farley/formula-1-data) deposuna atıf (credit) verildi.

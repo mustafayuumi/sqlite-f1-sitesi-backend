@@ -60,3 +60,7 @@ docker run --rm -p 5000:5000 -v "$(pwd)/instance:/app/instance" sqlite-f1-backen
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+## Veri kaynağı
+
+Bu projede kullanılan `app/repositories/f1.db` veritabanı [Alex-Farley/formula-1-data](https://github.com/Alex-Farley/formula-1-data) deposundan alınmıştır. Emeği geçenlere teşekkür ederiz.
