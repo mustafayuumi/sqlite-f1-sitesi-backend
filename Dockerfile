@@ -2,7 +2,8 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    FLASK_APP=run
+    FLASK_APP=run \
+    DATABASE_PATH=/app/instance/f1_2026.sqlite
 
 WORKDIR /app
 
