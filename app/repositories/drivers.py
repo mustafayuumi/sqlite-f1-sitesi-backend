@@ -14,7 +14,7 @@ _SESSION_ORDER = """
 """
 
 
-def list_2025():
+def list_2026():
     rows = get_db().execute(
         """
         SELECT DISTINCT drivers.id, drivers.driver_number, drivers.code,
@@ -23,14 +23,14 @@ def list_2025():
         JOIN results ON results.driver_id = drivers.id
         JOIN sessions ON sessions.id = results.session_id
         JOIN grand_prix ON grand_prix.id = sessions.grand_prix_id
-        WHERE grand_prix.season = 2025
+        WHERE grand_prix.season = 2026
         ORDER BY drivers.name
         """
     ).fetchall()
     return [dict(row) for row in rows]
 
 
-def find_2025_profile(driver_id):
+def find_2026_profile(driver_id):
     database = get_db()
     driver = database.execute(
         """
@@ -40,7 +40,7 @@ def find_2025_profile(driver_id):
         JOIN results ON results.driver_id = drivers.id
         JOIN sessions ON sessions.id = results.session_id
         JOIN grand_prix ON grand_prix.id = sessions.grand_prix_id
-        WHERE drivers.id = ? AND grand_prix.season = 2025
+        WHERE drivers.id = ? AND grand_prix.season = 2026
         """,
         (driver_id,),
     ).fetchone()
@@ -56,7 +56,7 @@ def find_2025_profile(driver_id):
         FROM results
         JOIN sessions ON sessions.id = results.session_id
         JOIN grand_prix ON grand_prix.id = sessions.grand_prix_id
-        WHERE results.driver_id = ? AND grand_prix.season = 2025
+        WHERE results.driver_id = ? AND grand_prix.season = 2026
         ORDER BY grand_prix.round, {_SESSION_ORDER}
         """,
         (driver_id,),

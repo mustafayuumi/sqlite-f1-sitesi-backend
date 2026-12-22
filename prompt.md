@@ -15,3 +15,8 @@
 ## 3. Markdown dosyalarını Türkçe yaz
 
 > markdownları türkçe yaz
+
+## 4. Flask ve Python için .gitignore
+
+> Flask ve Python için gerekli gitignore dosyasını hazırla
+> Kök dizine Python önbelleklerini, sanal ortamları, Flask instance verilerini, yerel ortam dosyalarını ve test/build çıktılarını yok sayan `.gitignore` dosyası eklendi. Kurallar `git check-ignore` ile doğrulandı.

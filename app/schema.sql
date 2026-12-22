@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS grand_prix (
     id TEXT PRIMARY KEY,
-    season INTEGER NOT NULL CHECK (season = 2025),
+    season INTEGER NOT NULL CHECK (season = 2026),
     round INTEGER NOT NULL,
     name TEXT NOT NULL,
     circuit_name TEXT,
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 CREATE TABLE IF NOT EXISTS results (
     session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
-    position INTEGER NOT NULL CHECK (position > 0),
+    position INTEGER CHECK (position IS NULL OR position > 0),
     driver_id TEXT NOT NULL REFERENCES drivers(id),
     team_name TEXT,
     points REAL,

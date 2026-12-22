@@ -1,6 +1,6 @@
 # SQLite F1 sitesi
 
-Bu Flask backend'i, 2025 Formula 1 sezonunun Grand Prix, seans, sonuç ve pilot profili verilerini SQLite üzerinden sunar. API ve veritabanı yalnızca 2025 sezonu kayıtlarını kabul eder.
+Bu Flask backend'i, 2026 Formula 1 sezonunun Grand Prix, seans, sonuç ve pilot profili verilerini SQLite üzerinden sunar. API ve veritabanı yalnızca 2026 sezonu kayıtlarını kabul eder.
 
 ## Yerel ortamda çalıştırma
 
@@ -11,21 +11,29 @@ pip install -r requirements.txt
 flask --app run run --debug
 ```
 
-Uygulama başlatıldığında veritabanı `instance/f1_2025.sqlite` konumunda oluşturulur. Konumu değiştirmek için `DATABASE_PATH` ortam değişkenini kullanın.
+Uygulama başlatıldığında veritabanı `instance/f1_2026.sqlite` konumunda oluşturulur. Konumu değiştirmek için `DATABASE_PATH` ortam değişkenini kullanın.
+
+API'nin temel adresi `GET http://127.0.0.1:5000/api/v1` ile kontrol edilebilir; çalışan API `{"status":"ok"}` döndürür. Yerel geliştirmede `localhost` ve `127.0.0.1` üzerinden çalışan frontend origin'lerine CORS izni verilir. Dağıtım ortamındaki frontend adreslerini virgülle ayırarak `CORS_ORIGINS` ortam değişkeninde belirtin (ör. `https://f1.example.com`).
 
 ## API v1
 
-Tüm koleksiyon yanıtları `data` dizisi kullanır. Bulunamayan kaynaklar HTTP 404 durum koduyla JSON `error` nesnesi döndürür. Pilot profilleri, pilotun 2025 sezonundaki yarış, sıralama, sprint ve antrenman seanslarındaki sıralamalarını ve her seansta bağlı olduğu takımı içerir.
+Tüm koleksiyon yanıtları `data` dizisi kullanır. Bulunamayan kaynaklar HTTP 404 durum koduyla JSON `error` nesnesi döndürür. Pilot profilleri, pilotun 2026 sezonundaki yarış, sıralama, sprint ve antrenman seanslarındaki sıralamalarını ve her seansta bağlı olduğu takımı içerir.
 
-Veritabanı varsayılan olarak boştur. Sonuçları görebilmek için 2025 takvimini, pilotları ve seans sonuçlarını veritabanına aktarın.
+Veritabanı ilk kurulumda boştur. 2026 takvimini, pilotları ve seans sonuçlarını OpenF1'den içe aktarmak için backend'i durdurup proje kökünde şu komutu çalıştırın:
+
+```bash
+python -m scripts.import_2026_data
+```
+
+Komut `instance/f1_2026.sqlite` içeriğini 2026 sezon verileriyle yeniler. İnternet bağlantısı gerekir.
 
 | Yöntem | Endpoint | Açıklama |
 | --- | --- | --- |
-| `GET` | `/api/v1/seasons/2025/grand-prix` | 2025 Grand Prix yarışlarını tur sırasına göre listeler |
+| `GET` | `/api/v1/seasons/2026/grand-prix` | 2026 Grand Prix yarışlarını tur sırasına göre listeler |
 | `GET` | `/api/v1/grand-prix/{grand_prix_id}/sessions` | Grand Prix'nin antrenman, sıralama, sprint ve yarış seanslarını listeler |
 | `GET` | `/api/v1/sessions/{session_id}/results` | Bir seansın sonuçlarını sıralama konumuna göre listeler |
-| `GET` | `/api/v1/drivers` | 2025 sezonunda sonucu bulunan pilotları listeler |
-| `GET` | `/api/v1/drivers/{driver_id}` | Pilotun 2025 profilini ve tüm seanslardaki sonuçlarını getirir |
+| `GET` | `/api/v1/drivers` | 2026 sezonunda sonucu bulunan pilotları listeler |
+| `GET` | `/api/v1/drivers/{driver_id}` | Pilotun 2026 profilini ve tüm seanslardaki sonuçlarını getirir |
 
 ## Testler
 

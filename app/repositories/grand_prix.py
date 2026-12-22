@@ -1,12 +1,12 @@
 from app.db import get_db
 
 
-def list_2025():
+def list_2026():
     rows = get_db().execute(
         """
         SELECT id, season, round, name, circuit_name, country, start_date, end_date
         FROM grand_prix
-        WHERE season = 2025
+        WHERE season = 2026
         ORDER BY round
         """
     ).fetchall()

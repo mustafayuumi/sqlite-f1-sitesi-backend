@@ -19,7 +19,7 @@ def find_results(session_id):
         FROM results
         JOIN drivers ON drivers.id = results.driver_id
         WHERE session_id = ?
-        ORDER BY results.position
+        ORDER BY results.position IS NULL, results.position
         """,
         (session_id,),
     ).fetchall()

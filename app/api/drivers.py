@@ -8,18 +8,18 @@ drivers_blueprint = Blueprint("drivers", __name__)
 
 @drivers_blueprint.get("/drivers")
 def list_drivers():
-    return jsonify({"data": drivers.list_2025()})
+    return jsonify({"data": drivers.list_2026()})
 
 
 @drivers_blueprint.get("/drivers/<driver_id>")
 def get_driver(driver_id):
-    profile = drivers.find_2025_profile(driver_id)
+    profile = drivers.find_2026_profile(driver_id)
     if profile is None:
         return jsonify(
             {
                 "error": {
                     "code": "not_found",
-                    "message": "Driver was not found in the 2025 season.",
+                    "message": "Driver was not found in the 2026 season.",
                 }
             }
         ), 404
