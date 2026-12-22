@@ -33,6 +33,8 @@ Komut `instance/f1_2026.sqlite` içeriğini 2026 sezon verileriyle yeniler. İnt
 | `GET` | `/api/v1/grand-prix/{grand_prix_id}/sessions` | Grand Prix'nin antrenman, sıralama, sprint ve yarış seanslarını listeler |
 | `GET` | `/api/v1/sessions/{session_id}/results` | Bir seansın sonuçlarını sıralama konumuna göre listeler |
 | `GET` | `/api/v1/drivers` | 2026 sezonunda sonucu bulunan pilotları listeler |
+| `GET` | `/api/v1/drivers/career-stats` | 2026 pilotlarının kariyer pole, podyum ve şampiyonluk sayılarını listeler |
+| `GET` | `/api/v1/drivers/{driver_id}/career-stats` | Seçilen 2026 pilotunun kariyer pole, podyum ve şampiyonluk sayılarını getirir |
 | `GET` | `/api/v1/drivers/{driver_id}` | Pilotun 2026 profilini ve tüm seanslardaki sonuçlarını getirir |
 
 ## Docker ile çalıştırma

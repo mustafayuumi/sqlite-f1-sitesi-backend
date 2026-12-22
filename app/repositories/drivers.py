@@ -46,6 +46,52 @@ def list_2026():
     return [dict(row) for row in rows]
 
 
+def list_2026_career_stats():
+    rows = get_db().execute(
+        f"""
+        {_PARTICIPATING_DRIVERS_CTE}
+        SELECT drivers.id,
+               drivers.permanent_number AS driver_number,
+               drivers.abbreviation AS code,
+               drivers.full_name AS name,
+               drivers.nationality,
+               drivers.poles,
+               drivers.podiums,
+               drivers.titles
+        FROM drivers
+        JOIN drivers_2026 ON drivers_2026.driver_id = drivers.id
+        ORDER BY drivers.titles DESC,
+                 drivers.podiums DESC,
+                 drivers.poles DESC,
+                 drivers.full_name
+        """
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def find_2026_career_stats(driver_id):
+    row = get_db().execute(
+        f"""
+        {_PARTICIPATING_DRIVERS_CTE}
+        SELECT drivers.id,
+               drivers.permanent_number AS driver_number,
+               drivers.abbreviation AS code,
+               drivers.full_name AS name,
+               drivers.nationality,
+               drivers.poles,
+               drivers.podiums,
+               drivers.titles
+        FROM drivers
+        JOIN drivers_2026 ON drivers_2026.driver_id = drivers.id
+        WHERE drivers.id = ?
+        """,
+        (driver_id,),
+    ).fetchone()
+    if row is None:
+        return None
+    return dict(row)
+
+
 def find_2026_profile(driver_id):
     database = get_db()
     driver = database.execute(

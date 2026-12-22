@@ -61,3 +61,18 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - Doğrulama:
   - `docker build -t sqlite-f1-backend .` başarılı oldu.
   - `docker run --rm sqlite-f1-backend python -m unittest discover -s tests -v` komutu 10 testi geçti (`OK`, 0.118s).
+
+## Adım 7 — Pilot kariyer istatistikleri endpoint'leri
+
+- Yedinci kullanıcı istemini `prompt.md` dosyasına kaydettim.
+- `app/repositories/f1.db` içindeki `drivers` tablosunda 2026 sezonunda piste çıkan 37 pilot için `poles`, `podiums` ve `titles` alanlarının tamamının dolu olduğu (NULL olmadığı) doğrulandı.
+- [app/repositories/drivers.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/app/repositories/drivers.py) içine `list_2026_career_stats()` ve `find_2026_career_stats(driver_id)` fonksiyonları eklendi (sıralama: `titles DESC, podiums DESC, poles DESC, name ASC`).
+- [app/api/drivers.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/app/api/drivers.py) içine iki yeni endpoint eklendi:
+  - `GET /api/v1/drivers/career-stats`
+  - `GET /api/v1/drivers/<driver_id>/career-stats`
+- `Dockerfile` içinde tekrar görünen eski `DATABASE_PATH=/app/instance/f1_2026.sqlite` satırı temizlendi.
+- [tests/test_api.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/tests/test_api.py) dosyasına her iki yeni endpoint ve 404 durumu için testler eklendi.
+- `README.md` endpoint tablosu güncellendi.
+- Doğrulama:
+  - `docker build -t sqlite-f1-backend .` başarılı oldu.
+  - `docker run --rm sqlite-f1-backend python -m unittest discover -s tests -v` komutu 12 testi geçti (`OK`, 0.171s).

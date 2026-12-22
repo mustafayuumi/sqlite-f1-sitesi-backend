@@ -29,3 +29,7 @@
 
 > repository klasörü içine f1.db isimli bir veritabanı dosyası attım, o veritabanı dosyasından gerekli bilgileri alarak apiyi 2026 sezonu istatistiklerini gösterecek şekilde güncelle
 
+## 7. Pilot kariyer istatistikleri endpoint'leri
+
+> 2026 sezonu pilotlarının kariyerlerindeki pole sayılarını, şampiyonluk sayılarını, podyum sayılarını döndüren endpointler de hazırla
+

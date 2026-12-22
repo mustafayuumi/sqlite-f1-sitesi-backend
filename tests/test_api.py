@@ -112,6 +112,31 @@ class F1ApiTestCase(unittest.TestCase):
         )
         self.assertTrue(all(result["team_name"] for result in profile["results"]))
 
+    def test_drivers_career_stats_returns_2026_drivers(self):
+        response = self.client.get("/api/v1/drivers/career-stats")
+
+        self.assertEqual(response.status_code, 200)
+        stats = response.json["data"]
+        self.assertGreater(len(stats), 20)
+        hamilton = next(driver for driver in stats if driver["id"] == "hamilton")
+        self.assertEqual(hamilton["poles"], 105)
+        self.assertEqual(hamilton["podiums"], 209)
+        self.assertEqual(hamilton["titles"], 7)
+
+    def test_driver_career_stats_returns_single_driver_and_404_for_unknown(self):
+        response = self.client.get("/api/v1/drivers/verstappen/career-stats")
+
+        self.assertEqual(response.status_code, 200)
+        data = response.json["data"]
+        self.assertEqual(data["id"], "verstappen")
+        self.assertIn("poles", data)
+        self.assertIn("podiums", data)
+        self.assertIn("titles", data)
+
+        missing = self.client.get("/api/v1/drivers/unknown-driver/career-stats")
+        self.assertEqual(missing.status_code, 404)
+        self.assertEqual(missing.json["error"]["code"], "not_found")
+
     def test_unknown_session_returns_not_found_error(self):
         response = self.client.get("/api/v1/sessions/unknown/results")
 
