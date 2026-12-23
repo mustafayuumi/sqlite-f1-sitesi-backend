@@ -103,3 +103,24 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 
 - Onuncu kullanıcı istemini `prompt.md` dosyasına kaydettim.
 - `README.md` içindeki **Docker ile çalıştırma** bölümü **Yerel ortamda çalıştırma** bölümünün hemen altına, **API v1** bölümünün önüne taşındı.
+
+## Adım 11 — 2026 sezon yorumları sayfası endpoint'leri
+
+- On birinci kullanıcı istemini `prompt.md` dosyasına kaydettim.
+- `app/repositories/f1.db` veritabanına hiç dokunulmadan, yorumlar için ayrı bir SQLite veritabanı (`COMMENTS_DATABASE_PATH`, varsayılan: `instance/comments.db`) eklendi.
+- [app/db.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/app/db.py) içine `get_comments_db()` ve `close_comments_db()` eklendi; ilk erişimde `season_comments` tablosunu otomatik oluşturur.
+- [app/__init__.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/app/__init__.py) içine `COMMENTS_DATABASE_PATH` yapılandırması, `comments_blueprint` kaydı ve CORS `Access-Control-Allow-Methods` başlığına `POST` desteği eklendi.
+- Yeni modüller eklendi:
+  - [app/repositories/comments.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/app/repositories/comments.py)
+  - [app/api/comments.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/app/api/comments.py)
+- Eklenen endpoint'ler (hesap/oturum girişi gerektirmez):
+  - `GET /api/v1/seasons/2026/comments`: Yorumları en yeniden en eskiye sıralı döndürür.
+  - `POST /api/v1/seasons/2026/comments`: JSON gövdesinde `display_name` (en fazla 60 karakter) ve `comment` (en fazla 1000 karakter) alarak yeni yorum kaydeder ve HTTP 201 döndürür.
+- [tests/test_api.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/tests/test_api.py) içine yorum oluşturma, listeleme, doğrulama hataları (400), 2026 dışı sezon koruması (404) ve CORS `POST` testleri eklendi.
+- [README.md](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/README.md) endpoint tablosu güncellendi.
+
+## Adım 12 — Yorum endpoint yollarının `/api/v1/comments` olarak güncellenmesi
+
+- On ikinci kullanıcı istemini `prompt.md` dosyasına kaydettim.
+- [app/api/comments.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/app/api/comments.py) içindeki yorum route'ları `GET /api/v1/comments` ve `POST /api/v1/comments` olarak sadeleştirildi (varsayılan sezon `2026` olarak korunur).
+- [tests/test_api.py](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/tests/test_api.py) ve [README.md](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-backend/README.md) yeni endpoint yollarına göre güncellendi.

@@ -46,3 +46,12 @@
 
 > readmede yerel ortamda çalıştırmanın altına docker ile çalıştırma başlığnı ekle ondan sonra api endpointlerini göstersin yerlerini değiştir
 
+## 11. 2026 sezon yorumları sayfası endpoint'leri
+
+> prompt.md dosyasındaki geçmiş promptlarda her promptta yapılması gereken şeyleri yazdım onları uygulamaya devam et, ek bir sayfa olarak sezon yorumları sayfası yapıcam formdan görünecek ad ve yorum girecekler. ihtiyacım olan backend endpointlerini hazırla, f1 veritabanına dokunma yeni bir sqlite veritabanı ile yap. hesapla giriş yapma olmayacak sadece görünecek ad ve yorum yazıp yorum gönderecek.
+
+## 12. Yorum endpoint yollarının sadeleştirilmesi
+
+> comment endpointleri seasons/2026 şeklinde olmasın /api/v1/comments şeklinde olsun
+
+

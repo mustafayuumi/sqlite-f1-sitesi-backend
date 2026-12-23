@@ -54,6 +54,10 @@ Komut `instance/f1_2026.sqlite` içeriğini 2026 sezon verileriyle yeniler. İnt
 | `GET` | `/api/v1/teams` | 2026 takımlarını yöneticileri, pilotları ve şampiyonluk özetleriyle listeler |
 | `GET` | `/api/v1/teams/{team_id}` | Seçilen 2026 takımının detaylarını, yöneticilerini, pilotlarını ve geçmiş takımlar şampiyonluğu sıralamalarını getirir |
 | `GET` | `/api/v1/teams/{team_id}/championships` | Seçilen 2026 takımının geçmiş takımlar şampiyonluğu özetini ve sezon bazlı geçmişini getirir |
+| `GET` | `/api/v1/comments` | 2026 sezonu için yapılan yorumları en yeniden en eskiye doğru listeler |
+| `POST` | `/api/v1/comments` | Hesap girişi gerektirmeden `display_name` ve `comment` alanlarıyla 2026 sezonu yorumu ekler |
+
+Yorumlar `app/repositories/f1.db` dosyasına dokunulmadan ayrı bir SQLite veritabanında (`instance/comments.db`, konumu `COMMENTS_DATABASE_PATH` ile değiştirilebilir) saklanır.
 
 ## Testler
 

@@ -1,12 +1,24 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 from app import create_app
 
 
 class F1ApiTestCase(unittest.TestCase):
     def setUp(self):
-        self.app = create_app({"TESTING": True})
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.comments_db_path = Path(self.temp_dir.name) / "comments.db"
+        self.app = create_app(
+            {
+                "TESTING": True,
+                "COMMENTS_DATABASE_PATH": str(self.comments_db_path),
+            }
+        )
         self.client = self.app.test_client()
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
 
     def test_api_base_returns_status_and_allows_local_frontend_origin(self):
         response = self.client.get(
@@ -176,6 +188,59 @@ class F1ApiTestCase(unittest.TestCase):
 
         self.assertEqual(response.status_code, 404)
         self.assertEqual(response.json["error"]["code"], "not_found")
+
+    def test_season_comments_create_and_list_without_auth(self):
+        initial = self.client.get("/api/v1/comments")
+        self.assertEqual(initial.status_code, 200)
+        self.assertEqual(initial.json, {"data": []})
+
+        first = self.client.post(
+            "/api/v1/comments",
+            json={"display_name": "  Ahmet  ", "comment": "  Harika bir sezon oldu!  "},
+            headers={"Origin": "http://localhost:5173"},
+        )
+        self.assertEqual(first.status_code, 201)
+        self.assertIn("POST", first.headers["Access-Control-Allow-Methods"])
+        first_data = first.json["data"]
+        self.assertEqual(first_data["season"], 2026)
+        self.assertEqual(first_data["display_name"], "Ahmet")
+        self.assertEqual(first_data["comment"], "Harika bir sezon oldu!")
+        self.assertTrue(first_data["created_at"].endswith("Z"))
+
+        second = self.client.post(
+            "/api/v1/comments",
+            json={"display_name": "Zeynep", "comment": "Mercedes çok güçlüydü."},
+        )
+        self.assertEqual(second.status_code, 201)
+
+        listed = self.client.get("/api/v1/comments")
+        self.assertEqual(listed.status_code, 200)
+        items = listed.json["data"]
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["display_name"], "Zeynep")
+        self.assertEqual(items[1]["display_name"], "Ahmet")
+        self.assertTrue(self.comments_db_path.exists())
+
+    def test_season_comments_validation(self):
+        empty_name = self.client.post(
+            "/api/v1/comments",
+            json={"display_name": "   ", "comment": "Yorum"},
+        )
+        self.assertEqual(empty_name.status_code, 400)
+        self.assertEqual(empty_name.json["error"]["code"], "validation_error")
+
+        empty_comment = self.client.post(
+            "/api/v1/comments",
+            json={"display_name": "Can", "comment": ""},
+        )
+        self.assertEqual(empty_comment.status_code, 400)
+
+        invalid_body = self.client.post(
+            "/api/v1/comments",
+            data="not json",
+            content_type="text/plain",
+        )
+        self.assertEqual(invalid_body.status_code, 400)
 
 
 if __name__ == "__main__":
